@@ -1,0 +1,37 @@
+name: Telemetry (metrics)
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate telemetry SVG
+        uses: lowlighter/metrics@latest
+        with:
+          user: XyraL
+          template: terminal
+          filename: telemetry.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+          # What to show
+          base: header, activity, community, repositories
+          plugin_languages: yes
+          plugin_languages_details: bytes-size, percentage
+          plugin_languages_limit: 8
+          plugin_lines: yes
+
+          # Vibe tweaks
+          config_timezone: America/New_York
+          config_display: large
+
+          # Where to publish the generated file
+          output_action: github_pages
+          output_branch: output
+          output_dir: .
