@@ -50,22 +50,18 @@
     </clipPath>
 
     <style>
-      /* Flottement léger du logo complet */
       @keyframes floatLogo {
         0%, 100% { transform: translateY(0px); }
         50% { transform: translateY(-12px); }
       }
-      /* Scintillement de l'étoile centrale */
       @keyframes starTwinkle {
         0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
         50% { transform: scale(1.25) rotate(12deg); opacity: 1; }
       }
-      /* Flux lumineux le long de l'anneau orbital */
       @keyframes orbitPulse {
         0%, 100% { filter: drop-shadow(0 0 10px rgba(0, 245, 212, 0.7)); }
         50% { filter: drop-shadow(0 0 24px rgba(0, 187, 249, 1)); }
       }
-      /* Rotation lente des anneaux HUD en arrière-plan */
       @keyframes spinSlow {
         from { transform: rotate(0deg); }
         to { transform: rotate(360deg); }
@@ -102,20 +98,15 @@
     <!-- Groupe principal flottant (A + Orbite + Étoiles) -->
     <g class="hero-group" filter="url(#softShadow)">
 
-      <!-- 1. PARTIE ARRIÈRE DE L'ANNEAU ORBITAL (passe derrière le A) -->
+      <!-- 1. PARTIE ARRIÈRE DE L'ANNEAU ORBITAL -->
       <g class="orbit-ring" transform="rotate(-24 500 500)">
         <path d="M 160 500 A 355 115 0 0 1 840 500" fill="none" stroke="url(#cyanOrbit)" stroke-width="16" stroke-linecap="round" opacity="0.85"/>
         <path d="M 175 495 A 340 105 0 0 1 825 495" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.7"/>
       </g>
 
       <!-- 2. LETTRE "A" STYLISÉE MÉTALLIQUE EN 3D -->
-      <!-- Base sombre / biseau intérieur -->
       <polygon points="500,195 215,795 320,750 500,365 680,750 785,795" fill="url(#metalDark)" stroke="#00BBF9" stroke-width="3"/>
-
-      <!-- Jambe gauche métallique lumineuse -->
       <polygon points="500,195 215,795 295,760 500,315" fill="url(#metalLight)"/>
-
-      <!-- Jambe droite métallique biseautée -->
       <polygon points="500,195 500,315 705,760 785,795" fill="url(#metalDark)"/>
       <polygon points="500,195 500,265 735,772 785,795" fill="url(#metalLight)" opacity="0.85"/>
 
@@ -127,24 +118,20 @@
       <polyline points="215,795 500,195 785,795" fill="none" stroke="#00F5D4" stroke-width="4" filter="url(#neonGlow)"/>
       <polyline points="320,750 500,365 680,750" fill="none" stroke="#00BBF9" stroke-width="3"/>
 
-      <!-- 3. PARTIE AVANT DE L'ANNEAU ORBITAL (passe devant le A) -->
+      <!-- 3. PARTIE AVANT DE L'ANNEAU ORBITAL -->
       <g class="orbit-ring" transform="rotate(-24 500 500)">
-        <!-- Lueur principale de l'anneau -->
         <path d="M 160 500 A 355 115 0 0 0 840 500" fill="none" stroke="url(#cyanOrbit)" stroke-width="22" stroke-linecap="round" filter="url(#neonGlow)"/>
-        <!-- Reflet blanc net au centre de l'anneau -->
         <path d="M 185 504 A 330 105 0 0 0 815 504" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
       </g>
 
-      <!-- 4. ÉTOILE CENTRALE BRILLANTE (comme sur votre modèle) -->
+      <!-- 4. ÉTOILE CENTRALE BRILLANTE -->
       <g class="center-star" filter="url(#neonGlow)">
-        <!-- Halo bleu -->
         <circle cx="485" cy="545" r="24" fill="#00BBF9" opacity="0.45"/>
-        <!-- Étoile 4 branches effilées -->
         <path d="M 485 485 Q 488 542 545 545 Q 488 548 485 605 Q 482 548 425 545 Q 482 542 485 485 Z" fill="#FFFFFF"/>
         <path d="M 485 495 Q 488 542 535 545 Q 488 548 485 595 Q 482 548 435 545 Q 482 542 485 495 Z" fill="#00F5D4" opacity="0.6"/>
       </g>
 
-      <!-- Éclat lumineux au sommet du A et sur l'arête gauche -->
+      <!-- Éclats lumineux sur les pointes -->
       <g filter="url(#neonGlow)">
         <path d="M 500 140 L 503 192 L 545 195 L 503 198 L 500 250 L 497 198 L 455 195 L 497 192 Z" fill="#FFFFFF"/>
         <path d="M 380 410 L 382 442 L 415 444 L 382 446 L 380 478 L 378 446 L 345 444 L 378 442 Z" fill="#00F5D4" opacity="0.9"/>
