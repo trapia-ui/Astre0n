@@ -76,7 +76,7 @@ site      = "astreon-store.tebex.store"
 </tr>
 </table>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Astre0n/Astre0n/main/assets/divider.svg" width="80%" /></p>
+<p align="center"><img src="https://github.com/trapia-ui/Astre0n/blob/README.md/assets/divider.svg" width="80%" /></p>
 
 ## `0x03` &nbsp;&#9608;&#9608;&#9608;&nbsp; ARSENAL &nbsp;<sub>`// live repositories`</sub>
 
@@ -285,7 +285,7 @@ AS-Drugs:      [ ▓▓▓▓░░░░░░ ]  standalone weed empire · sup
   <img src="https://img.shields.io/badge/ox__lib-05070D?style=for-the-badge&logo=lua&logoColor=7C3AED" />
 </p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Astre0n/Astre0n/main/assets/divider.svg" width="80%" /></p>
+<p align="center"><img src="https://github.com/trapia-ui/Astre0n/blob/README.md/assets/divider.svg" width="80%" /></p>
 
 ## `0x06` &nbsp;&#9608;&#9608;&#9608;&nbsp; TELEMETRY
 
@@ -294,10 +294,10 @@ AS-Drugs:      [ ▓▓▓▓░░░░░░ ]  standalone weed empire · sup
 </p>
 
 <p align="center">
-  <img alt="contribution snake" src="https://raw.githubusercontent.com/Astre0n/Astre0n/output/github-contribution-grid-snake-dark.svg" width="100%" />
+  <img alt="contribution snake" src="https://raw.githubusercontent.com/XyraL/XyraL/output/github-contribution-grid-snake-dark.svg" width="100%" />
 </p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Astre0n/Astre0n/main/assets/divider.svg" width="80%" /></p>
+<p align="center"><img src="https://github.com/trapia-ui/Astre0n/blob/README.md/assets/divider.svg" width="80%" /></p>
 
 ## `0x07` &nbsp;&#9608;&#9608;&#9608;&nbsp; SIGNAL
 
