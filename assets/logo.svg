@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <defs>
+    <!-- Dégradé Cyan & Bleu Nuit -->
+    <linearGradient id="cyanNeon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F5D4"/>
+      <stop offset="50%" stop-color="#00BBF9"/>
+      <stop offset="100%" stop-color="#0066FF"/>
+    </linearGradient>
+
+    <!-- Fond Bleu Nuit profond -->
+    <radialGradient id="midnightBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#0F1C3F"/>
+      <stop offset="65%" stop-color="#070E24"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </radialGradient>
+
+    <!-- Effet de lueur néon -->
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="round">
+      <rect width="1000" height="1000" rx="220"/>
+    </clipPath>
+    <clipPath id="safe">
+      <circle cx="500" cy="500" r="460"/>
+    </clipPath>
+
+    <style>
+      /* Rotation lente de l'anneau extérieur */
+      @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      /* Rotation inverse de l'anneau intérieur */
+      @keyframes spinReverse {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      /* Pulsation lumineuse du "A" */
+      @keyframes pulseGlow {
+        0%, 100% { filter: drop-shadow(0 0 12px rgba(0, 245, 212, 0.7)); }
+        50% { filter: drop-shadow(0 0 28px rgba(0, 187, 249, 1)); }
+      }
+      /* Effet glitch léger sur le calque cyan */
+      @keyframes glitchShift {
+        0%, 90%, 100% { transform: translate(0, 0); opacity: 0.7; }
+        92% { transform: translate(-8px, 3px); opacity: 1; }
+        94% { transform: translate(8px, -3px); opacity: 0.9; }
+        96% { transform: translate(-4px, -2px); opacity: 1; }
+      }
+      /* Ligne scanner verticale */
+      @keyframes scan {
+        0%, 100% { transform: translateY(180px); opacity: 0; }
+        15%, 85% { opacity: 0.5; }
+        50% { transform: translateY(820px); opacity: 0.8; }
+      }
+
+      .ring-outer {
+        transform-origin: 500px 500px;
+        animation: spinSlow 24s linear infinite;
+      }
+      .ring-inner {
+        transform-origin: 500px 500px;
+        animation: spinReverse 16s linear infinite;
+      }
+      .logo-a {
+        animation: pulseGlow 3s ease-in-out infinite;
+      }
+      .logo-glitch {
+        animation: glitchShift 5s infinite;
+      }
+      .scanner {
+        animation: scan 4s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <!-- Fond Bleu Nuit -->
+    <rect width="1000" height="1000" fill="url(#midnightBg)"/>
+
+    <!-- Grille cyber subtile -->
+    <g clip-path="url(#safe)" opacity="0.16">
+      <path d="M0 200 H1000 M0 350 H1000 M0 500 H1000 M0 650 H1000 M0 800 H1000" stroke="#00F5D4" stroke-width="2"/>
+      <path d="M200 0 V1000 M350 0 V1000 M500 0 V1000 M650 0 V1000 M800 0 V1000" stroke="#00BBF9" stroke-width="2"/>
+    </g>
+
+    <!-- Anneaux animés en rotation -->
+    <circle class="ring-outer" cx="500" cy="500" r="445" fill="none" stroke="url(#cyanNeon)" stroke-width="6" stroke-dasharray="180 60 40 60" filter="url(#glow)"/>
+    <circle class="ring-inner" cx="500" cy="500" r="415" fill="none" stroke="#00F5D4" stroke-width="2.5" stroke-dasharray="90 120" opacity="0.55"/>
+
+    <!-- Repères d'angles HUD -->
+    <g stroke="#00F5D4" stroke-width="6" opacity="0.85" fill="none">
+      <path d="M140 240 V140 H240"/>
+      <path d="M860 240 V140 H760"/>
+      <path d="M140 760 V860 H240"/>
+      <path d="M860 760 V860 H760"/>
+    </g>
+
+    <!-- Monogramme "A" central (Calque Glitch + Calque Principal) -->
+    <g class="logo-a">
+      <!-- Calque Glitch Cyan décalé -->
+      <g class="logo-glitch" fill="none" stroke="#00F5D4" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 320 690 L 500 260 L 680 690"/>
+        <path d="M 390 555 L 610 555"/>
+      </g>
+
+      <!-- Lettre "A" principale -->
+      <path d="M 320 690 L 500 260 L 680 690" fill="none" stroke="url(#cyanNeon)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Barre centrale lumineuse du "A" -->
+      <path d="M 385 555 L 615 555" fill="none" stroke="#E0F7FA" stroke-width="26" stroke-linecap="round"/>
+      <!-- Pointe énergétique au sommet du "A" -->
+      <polygon points="500,210 518,242 482,242" fill="#00F5D4"/>
+    </g>
+
+    <!-- Ligne de scan animée -->
+    <rect class="scanner" x="150" y="0" width="700" height="3" fill="#00F5D4" filter="url(#glow)"/>
+
+    <!-- Texte discret en bas -->
+    <text x="500" y="790" font-size="38" font-weight="700" fill="#7DD3FC" text-anchor="middle" letter-spacing="14" opacity="0.9">ASTREON</text>
+  </g>
+</svg>
