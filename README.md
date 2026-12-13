@@ -3,7 +3,7 @@
       ╚══════════════════════════════════════════════════════════════╝ -->
 
 <p align="center">
-  <img alt="ASTREONSCRIPTS" src="https://raw.githubusercontent.com/Astre0n/Astre0n/main/assets/banner.svg" width="100%" />
+  <img alt="ASTREONSCRIPTS" src="[https://raw.githubusercontent.com/Astre0n/Astre0n/main/assets/banner.svg](https://github.com/trapia-ui/Astre0n/blob/README.md/assets/banner.svg)" width="100%" />
 </p>
 
 <p align="center">
