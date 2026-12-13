@@ -17,7 +17,7 @@
   <img src="https://komarev.com/ghpvc/?username=Astre0n&style=for-the-badge&color=FF2A6D&label=VISITS" />
 </p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/Astre0n/Astre0n/main/assets/divider.svg" width="80%" /></p>
+<p align="center"><img src="https://raw.github.com/trapia-ui/Astre0n/blob/README.md/assets/divider.svg" width="80%" /></p>
 
 ## `0x01` &nbsp;&#9608;&#9608;&#9608;&nbsp; WHOAMI
 
