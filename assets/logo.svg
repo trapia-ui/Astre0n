@@ -1,81 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+<svg xmlns="http://w3.org" width="1000" height="1000" viewBox="0 0 1000 1000">
   <defs>
-    <!-- Dégradé Cyan & Bleu Nuit -->
-    <linearGradient id="cyanNeon" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F5D4"/>
-      <stop offset="50%" stop-color="#00BBF9"/>
-      <stop offset="100%" stop-color="#0066FF"/>
-    </linearGradient>
-
     <!-- Fond Bleu Nuit profond -->
-    <radialGradient id="midnightBg" cx="50%" cy="45%" r="65%">
-      <stop offset="0%" stop-color="#0F1C3F"/>
-      <stop offset="65%" stop-color="#070E24"/>
-      <stop offset="100%" stop-color="#030712"/>
+    <radialGradient id="midnightBg" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#0F1E45"/>
+      <stop offset="65%" stop-color="#060D21"/>
+      <stop offset="100%" stop-color="#02050E"/>
     </radialGradient>
 
-    <!-- Effet de lueur néon -->
-    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
+    <!-- Dégradé Métallique Argent / Bleu Glacé pour la face du A -->
+    <linearGradient id="metalLight" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#C8DCFA"/>
+      <stop offset="65%" stop-color="#5B78A8"/>
+      <stop offset="100%" stop-color="#1E2F54"/>
+    </linearGradient>
+
+    <!-- Dégradé Ombre 3D Biseau -->
+    <linearGradient id="metalDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="50%" stop-color="#0B1736"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+
+    <!-- Dégradé Cyan Électrique pour l'anneau orbital et les reflets -->
+    <linearGradient id="cyanOrbit" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0051FF"/>
+      <stop offset="45%" stop-color="#00BBF9"/>
+      <stop offset="80%" stop-color="#00F5D4"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+
+    <!-- Lueur Néon Cyan -->
+    <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur1"/>
+      <feGaussianBlur stdDeviation="20" result="blur2"/>
       <feMerge>
-        <feMergeNode in="blur"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
+    </filter>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.85"/>
     </filter>
 
     <clipPath id="round">
       <rect width="1000" height="1000" rx="220"/>
     </clipPath>
-    <clipPath id="safe">
-      <circle cx="500" cy="500" r="460"/>
-    </clipPath>
 
     <style>
-      /* Rotation lente de l'anneau extérieur */
+      /* Flottement léger du logo complet */
+      @keyframes floatLogo {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-12px); }
+      }
+      /* Scintillement de l'étoile centrale */
+      @keyframes starTwinkle {
+        0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
+        50% { transform: scale(1.25) rotate(12deg); opacity: 1; }
+      }
+      /* Flux lumineux le long de l'anneau orbital */
+      @keyframes orbitPulse {
+        0%, 100% { filter: drop-shadow(0 0 10px rgba(0, 245, 212, 0.7)); }
+        50% { filter: drop-shadow(0 0 24px rgba(0, 187, 249, 1)); }
+      }
+      /* Rotation lente des anneaux HUD en arrière-plan */
       @keyframes spinSlow {
         from { transform: rotate(0deg); }
         to { transform: rotate(360deg); }
       }
-      /* Rotation inverse de l'anneau intérieur */
-      @keyframes spinReverse {
-        from { transform: rotate(360deg); }
-        to { transform: rotate(0deg); }
-      }
-      /* Pulsation lumineuse du "A" */
-      @keyframes pulseGlow {
-        0%, 100% { filter: drop-shadow(0 0 12px rgba(0, 245, 212, 0.7)); }
-        50% { filter: drop-shadow(0 0 28px rgba(0, 187, 249, 1)); }
-      }
-      /* Effet glitch léger sur le calque cyan */
-      @keyframes glitchShift {
-        0%, 90%, 100% { transform: translate(0, 0); opacity: 0.7; }
-        92% { transform: translate(-8px, 3px); opacity: 1; }
-        94% { transform: translate(8px, -3px); opacity: 0.9; }
-        96% { transform: translate(-4px, -2px); opacity: 1; }
-      }
-      /* Ligne scanner verticale */
-      @keyframes scan {
-        0%, 100% { transform: translateY(180px); opacity: 0; }
-        15%, 85% { opacity: 0.5; }
-        50% { transform: translateY(820px); opacity: 0.8; }
-      }
 
-      .ring-outer {
+      .hero-group {
         transform-origin: 500px 500px;
-        animation: spinSlow 24s linear infinite;
+        animation: floatLogo 4.5s ease-in-out infinite;
       }
-      .ring-inner {
+      .center-star {
+        transform-origin: 485px 545px;
+        animation: starTwinkle 2.8s ease-in-out infinite;
+      }
+      .orbit-ring {
+        animation: orbitPulse 3.2s ease-in-out infinite;
+      }
+      .hud-ring {
         transform-origin: 500px 500px;
-        animation: spinReverse 16s linear infinite;
-      }
-      .logo-a {
-        animation: pulseGlow 3s ease-in-out infinite;
-      }
-      .logo-glitch {
-        animation: glitchShift 5s infinite;
-      }
-      .scanner {
-        animation: scan 4s ease-in-out infinite;
+        animation: spinSlow 30s linear infinite;
       }
     </style>
   </defs>
@@ -84,44 +93,68 @@
     <!-- Fond Bleu Nuit -->
     <rect width="1000" height="1000" fill="url(#midnightBg)"/>
 
-    <!-- Grille cyber subtile -->
-    <g clip-path="url(#safe)" opacity="0.16">
-      <path d="M0 200 H1000 M0 350 H1000 M0 500 H1000 M0 650 H1000 M0 800 H1000" stroke="#00F5D4" stroke-width="2"/>
-      <path d="M200 0 V1000 M350 0 V1000 M500 0 V1000 M650 0 V1000 M800 0 V1000" stroke="#00BBF9" stroke-width="2"/>
-    </g>
+    <!-- Halo bleu nuit lumineux derrière le A -->
+    <circle cx="500" cy="490" r="300" fill="#0077FF" opacity="0.16" filter="url(#neonGlow)"/>
 
-    <!-- Anneaux animés en rotation -->
-    <circle class="ring-outer" cx="500" cy="500" r="445" fill="none" stroke="url(#cyanNeon)" stroke-width="6" stroke-dasharray="180 60 40 60" filter="url(#glow)"/>
-    <circle class="ring-inner" cx="500" cy="500" r="415" fill="none" stroke="#00F5D4" stroke-width="2.5" stroke-dasharray="90 120" opacity="0.55"/>
+    <!-- Cercle HUD subtil en arrière-plan -->
+    <circle class="hud-ring" cx="500" cy="500" r="445" fill="none" stroke="#00F5D4" stroke-width="3" stroke-dasharray="140 80 20 80" opacity="0.35"/>
 
-    <!-- Repères d'angles HUD -->
-    <g stroke="#00F5D4" stroke-width="6" opacity="0.85" fill="none">
-      <path d="M140 240 V140 H240"/>
-      <path d="M860 240 V140 H760"/>
-      <path d="M140 760 V860 H240"/>
-      <path d="M860 760 V860 H760"/>
-    </g>
+    <!-- Groupe principal flottant (A + Orbite + Étoiles) -->
+    <g class="hero-group" filter="url(#softShadow)">
 
-    <!-- Monogramme "A" central (Calque Glitch + Calque Principal) -->
-    <g class="logo-a">
-      <!-- Calque Glitch Cyan décalé -->
-      <g class="logo-glitch" fill="none" stroke="#00F5D4" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M 320 690 L 500 260 L 680 690"/>
-        <path d="M 390 555 L 610 555"/>
+      <!-- 1. PARTIE ARRIÈRE DE L'ANNEAU ORBITAL (passe derrière le A) -->
+      <g class="orbit-ring" transform="rotate(-24 500 500)">
+        <path d="M 160 500 A 355 115 0 0 1 840 500" fill="none" stroke="url(#cyanOrbit)" stroke-width="16" stroke-linecap="round" opacity="0.85"/>
+        <path d="M 175 495 A 340 105 0 0 1 825 495" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.7"/>
       </g>
 
-      <!-- Lettre "A" principale -->
-      <path d="M 320 690 L 500 260 L 680 690" fill="none" stroke="url(#cyanNeon)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
-      <!-- Barre centrale lumineuse du "A" -->
-      <path d="M 385 555 L 615 555" fill="none" stroke="#E0F7FA" stroke-width="26" stroke-linecap="round"/>
-      <!-- Pointe énergétique au sommet du "A" -->
-      <polygon points="500,210 518,242 482,242" fill="#00F5D4"/>
+      <!-- 2. LETTRE "A" STYLISÉE MÉTALLIQUE EN 3D -->
+      <!-- Base sombre / biseau intérieur -->
+      <polygon points="500,195 215,795 320,750 500,365 680,750 785,795" fill="url(#metalDark)" stroke="#00BBF9" stroke-width="3"/>
+
+      <!-- Jambe gauche métallique lumineuse -->
+      <polygon points="500,195 215,795 295,760 500,315" fill="url(#metalLight)"/>
+
+      <!-- Jambe droite métallique biseautée -->
+      <polygon points="500,195 500,315 705,760 785,795" fill="url(#metalDark)"/>
+      <polygon points="500,195 500,265 735,772 785,795" fill="url(#metalLight)" opacity="0.85"/>
+
+      <!-- Traverse intérieure stylisée du A -->
+      <polygon points="365,610 495,535 635,610 595,645 495,585 405,645" fill="url(#cyanOrbit)" opacity="0.9"/>
+      <polygon points="365,610 495,535 495,565 390,628" fill="#FFFFFF" opacity="0.85"/>
+
+      <!-- Contours lumineux néon cyan sur les arêtes du A -->
+      <polyline points="215,795 500,195 785,795" fill="none" stroke="#00F5D4" stroke-width="4" filter="url(#neonGlow)"/>
+      <polyline points="320,750 500,365 680,750" fill="none" stroke="#00BBF9" stroke-width="3"/>
+
+      <!-- 3. PARTIE AVANT DE L'ANNEAU ORBITAL (passe devant le A) -->
+      <g class="orbit-ring" transform="rotate(-24 500 500)">
+        <!-- Lueur principale de l'anneau -->
+        <path d="M 160 500 A 355 115 0 0 0 840 500" fill="none" stroke="url(#cyanOrbit)" stroke-width="22" stroke-linecap="round" filter="url(#neonGlow)"/>
+        <!-- Reflet blanc net au centre de l'anneau -->
+        <path d="M 185 504 A 330 105 0 0 0 815 504" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+      </g>
+
+      <!-- 4. ÉTOILE CENTRALE BRILLANTE (comme sur votre modèle) -->
+      <g class="center-star" filter="url(#neonGlow)">
+        <!-- Halo bleu -->
+        <circle cx="485" cy="545" r="24" fill="#00BBF9" opacity="0.45"/>
+        <!-- Étoile 4 branches effilées -->
+        <path d="M 485 485 Q 488 542 545 545 Q 488 548 485 605 Q 482 548 425 545 Q 482 542 485 485 Z" fill="#FFFFFF"/>
+        <path d="M 485 495 Q 488 542 535 545 Q 488 548 485 595 Q 482 548 435 545 Q 482 542 485 495 Z" fill="#00F5D4" opacity="0.6"/>
+      </g>
+
+      <!-- Éclat lumineux au sommet du A et sur l'arête gauche -->
+      <g filter="url(#neonGlow)">
+        <path d="M 500 140 L 503 192 L 545 195 L 503 198 L 500 250 L 497 198 L 455 195 L 497 192 Z" fill="#FFFFFF"/>
+        <path d="M 380 410 L 382 442 L 415 444 L 382 446 L 380 478 L 378 446 L 345 444 L 378 442 Z" fill="#00F5D4" opacity="0.9"/>
+      </g>
+
+      <!-- Petites particules étoiles autour -->
+      <circle cx="565" cy="265" r="3" fill="#FFFFFF" opacity="0.9"/>
+      <circle cx="345" cy="390" r="2.5" fill="#00F5D4" opacity="0.8"/>
+      <circle cx="670" cy="410" r="3" fill="#00BBF9" opacity="0.8"/>
+      <circle cx="715" cy="705" r="3.5" fill="#FFFFFF" filter="url(#neonGlow)"/>
     </g>
-
-    <!-- Ligne de scan animée -->
-    <rect class="scanner" x="150" y="0" width="700" height="3" fill="#00F5D4" filter="url(#glow)"/>
-
-    <!-- Texte discret en bas -->
-    <text x="500" y="790" font-size="38" font-weight="700" fill="#7DD3FC" text-anchor="middle" letter-spacing="14" opacity="0.9">ASTREON</text>
   </g>
 </svg>
