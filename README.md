@@ -37,12 +37,12 @@ site      = "astreon-store.tebex.store"
 > I work mainly on police, gang, and job systems, with a focus on performance and
 > well-built UI. Everything I make is released publicly as **Astre0nScripts**.
 
-<p align="center"><img src="https://raw.githubusercontent.com/Astre0n/Astre0n/main/assets/divider.svg" width="80%" /></p>
+<p align="center"><img src="https://github.com/trapia-ui/Astre0n/blob/README.md/assets/divider.svg" width="80%" /></p>
 
 ## `0x02` &nbsp;&#9608;&#9608;&#9608;&nbsp; THE SITE &nbsp;<sub>`// astreon-store.tebex.store`</sub>
 
 <p align="center">
-  <a href="https://astreon-store.tebex.store"><img src="https://raw.githubusercontent.com/Astre0n/Astre0n/main/assets/site-card.png" width="88%" alt="astreon-store.tebex.store — Paid FiveM scripts for Qbox and QBCore" /></a>
+  <a href="https://astreon-store.tebex.store"><img src="https://imagedelivery.net/J903SH9YObde-XXkbrggNQ/d56e918c-3746-4ea1-b631-df39bbd49200/public" width="88%" alt="astreon-store.tebex.store — Paid FiveM scripts for Qbox and QBCore" /></a>
 </p>
 
 <p align="center">
