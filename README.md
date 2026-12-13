@@ -290,7 +290,7 @@ AS-Drugs:      [ ▓▓▓▓░░░░░░ ]  standalone weed empire · sup
 ## `0x06` &nbsp;&#9608;&#9608;&#9608;&nbsp; TELEMETRY
 
 <p align="center">
-  <img alt="telemetry" src="https://raw.githubusercontent.com/Astre0n/Astre0n/main/telemetry.svg" width="100%" />
+  <img alt="telemetry" src="https://github.com/trapia-ui/Astre0n/blob/README.md/telemetry.svg" width="100%" />
 </p>
 
 <p align="center">
